@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo de Raciocínio Lógico – Aula A</title>
+<meta name="claude:search" content="Página de estudo de raciocínio lógico para concursos pedagógicos: proposições, conjunção, disjunção e condicional. Tem resumo com tabelas-verdade, simulador dos conectivos e questões com gabarito comentado.">
+<style>
+:root{--bg:#FBF8F1;--card:#FFFDF8;--ink:#1F2A44;--line:#DDD5C3;--ac:#0F766E;--soft:#E3F0EC;--bad:#A33A26;--badsoft:#F8E4DD}
+@media(prefers-color-scheme:dark){:root{--bg:#151C2E;--card:#1F2A44;--ink:#F1EEE6;--line:#3C4A6B;--ac:#8FD3C4;--soft:#1D3F45;--bad:#F5B5A3;--badsoft:#4A2C31}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 64px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h2{margin:44px 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.tip{background:var(--soft);border-radius:12px;padding:12px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);text-align:center}th,td{border:1px solid var(--line);padding:8px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ac);background:var(--soft)}
+.ok{border-color:var(--ac)!important;background:var(--soft)!important}.no{border-color:var(--bad)!important;background:var(--badsoft)!important}
+.opts{display:grid;gap:8px}.opts button{text-align:left}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a{color:var(--ac);margin-right:14px;font-weight:600}
+</style>
+</head>
+<body><main>
+<h1>Raciocínio Lógico – Aula A</h1>
+<p>Vitória, estude o resumo, teste o simulador e depois resolva as questões.</p>
+<nav><a href="#resumo">Resumo</a><a href="#simulador">Simulador</a><a href="#questoes">Questões</a></nav>
+
+<h2 id="resumo">1. Proposição</h2>
+<div class="box">Frase <b>declarativa fechada</b> que é Verdadeira (V) ou Falsa (F), nunca as duas. É representada por letras como <i>p</i>, <i>q</i>, <i>r</i>.<br>
+✅ “A escola tem 12 salas de aula.”<br>❌ Ordem (“Arrume a sala!”), pergunta (“Quantos alunos vieram?”) e exclamação (“Que belo trabalho!”).</div>
+
+<h2>2. Conjunção: “E” (p ∧ q)</h2>
+<p>Exigente: só é V quando <b>todas</b> as partes são V.</p>
+<div class="box">Para ir ao passeio, a criança precisa levar autorização assinada <b>E</b> lanche. Faltou um deles, não vai.</div>
+
+<h2>3. Disjunção inclusiva: “OU” (p ∨ q)</h2>
+<p>Generoso: basta <b>uma</b> parte ser V. Só é F quando todas são F.</p>
+<div class="box">Para a oficina, levar lápis de cor <b>OU</b> giz de cera. Levando um ou os dois, participa.</div>
+
+<h2>4. Condicional: “Se p, então q” (p → q)</h2>
+<p><i>p</i> é o antecedente (condição) e <i>q</i> é o consequente (resultado). Só é F quando <i>p</i> é V e <i>q</i> é F.</p>
+<div class="box">“Se chover no recreio, então as crianças brincarão no pátio coberto.” A promessa só é quebrada se chover e elas não forem ao pátio. Se não chover, a promessa não foi quebrada.</div>
+<div class="tip"><b>Macete:</b> V → F = F (“Vera Fischer é Falsa”).</div>
+
+<h2>Tabela-verdade geral</h2>
+<table><tr><th>p</th><th>q</th><th>p ∧ q</th><th>p ∨ q</th><th>p → q</th></tr>
+<tr><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td></tr></table>
+
+<h2 id="simulador">Simulador</h2>
+<p>Toque em <i>p</i> e <i>q</i> para trocar entre V e F. Antes de olhar, tente adivinhar os resultados.</p>
+<div class="box"><div class="row"><button id="p">p = V</button><button id="q">q = V</button><button id="ver">Mostrar resultados</button></div><p id="res" aria-live="polite"></p></div>
+
+<h2 id="questoes">Questões</h2>
+<p id="placar" aria-live="polite"></p>
+<div id="quiz"></div>
+<button id="refazer">Refazer as questões</button>
+
+<script>
+const $=i=>document.getElementById(i);
+let p=true,q=true,show=false;
+const L=v=>v?'V':'F';
+function sim(){$('p').textContent='p = '+L(p);$('q').textContent='q = '+L(q);
+$('res').textContent=show?`p ∧ q = ${L(p&&q)}  |  p ∨ q = ${L(p||q)}  |  p → q = ${L(!p||q)}`:'';}
+$('p').onclick=()=>{p=!p;show=false;sim()};$('q').onclick=()=>{q=!q;show=false;sim()};
+$('ver').onclick=()=>{show=true;sim()};sim();
+// [pergunta, opções, índice correto, explicação]
+const Q=[
+["Qual frase é uma proposição?",["Feche a porta.","A diretora está na escola.","Que aula linda!","Você corrigiu as provas?"],1,"É a única declarativa, que pode ser V ou F."],
+["“p e q” é verdadeira quando:",["pelo menos uma é V","p é F","as duas são V","as duas são F"],2,"O “E” exige todas as partes verdadeiras."],
+["Ana entregou o plano de aula (V), mas não entregou o diário (F). “Ana entregou o plano E o diário” é:",["Verdadeira","Falsa"],1,"V ∧ F = F."],
+["“p ou q” só é falsa quando:",["p é F e q é F","p é V e q é F","p é F e q é V","p é V e q é V"],0,"No “OU”, basta uma verdadeira para dar V."],
+["“O aluno levou lápis de cor (V) ou giz de cera (V).” O valor é:",["Falso, pois levou os dois","Verdadeiro"],1,"A disjunção inclusiva aceita as duas partes verdadeiras."],
+["Em “Se estudo, então passo”, o antecedente é:",["passo","estudo","então","a frase inteira"],1,"O antecedente vem depois do “se”."],
+["Qual caso torna “p → q” falsa?",["V → V","F → V","F → F","V → F"],3,"Vera Fischer é Falsa: V → F = F."],
+["“Se chover, haverá recreio no pátio coberto.” Não choveu e houve recreio no pátio coberto. A condicional é:",["Verdadeira","Falsa"],0,"F → V = V: a promessa não foi quebrada."],
+["Sendo p = F e q = F, qual é verdadeira?",["p ∧ q","p ∨ q","p → q","nenhuma"],2,"F → F = V. O “E” e o “OU” dão F."],
+["Sendo p = V e q = F, qual é verdadeira?",["p ∧ q","p ∨ q","p → q","todas"],1,"Há uma parte V, o que basta para o “OU”."]];
+let feitas=0,certas=0;
+function placar(){$('placar').textContent=`Respondidas: ${feitas}/${Q.length} · Acertos: ${certas}`}
+function monta(){feitas=certas=0;$('quiz').innerHTML='';
+Q.forEach(([t,ops,c,ex],n)=>{const d=document.createElement('div');d.className='box';
+d.innerHTML=`<p><b>${n+1}.</b> ${t}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+const bs=ops.map((o,i)=>{const b=document.createElement('button');b.textContent=o;d.querySelector('.opts').append(b);
+b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[c].classList.add('ok');feitas++;if(i===c)certas++;else b.classList.add('no');
+d.querySelector('.fb').textContent=(i===c?'Acertou! ':'Não foi dessa vez. ')+ex;placar()};return b});
+$('quiz').append(d)});placar()}
+$('refazer').onclick=()=>{monta();$('questoes').scrollIntoView()};monta();
+</script>
+</main></body>
+</html>
